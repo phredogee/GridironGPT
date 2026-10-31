@@ -64,3 +64,37 @@ def dst_demo_estimate(uploaded_average, floor=0.0, ceiling=20.0):
     if not math.isfinite(value):
         return None
     return round(max(floor, min(ceiling, value)), 2)
+
+def score_observed_offense_proxy(stats):
+    """Calculate an incomplete historical DraftKings scoring proxy.
+
+    Missing fumbles, two-point conversions, and other unavailable
+    scoring events are excluded. This is not an official DK score.
+    """
+    fields = (
+        "passing_yards",
+        "passing_tds",
+        "passing_interceptions",
+        "rushing_yards",
+        "rushing_tds",
+        "receiving_yards",
+        "receiving_tds",
+        "receptions",
+    )
+
+    missing = [
+        field for field in fields
+        if field not in stats or stats[field] is None
+    ]
+
+    if missing:
+        return None, missing
+
+    # Reuse the existing calculator while explicitly omitting
+    # the unavailable fumble-loss penalty.
+    complete_stats = {field: stats[field] for field in fields}
+    complete_stats["fumbles_lost"] = 0
+
+    points, _ = score_observed_offense(complete_stats)
+
+    return points, ["fumbles_lost"]

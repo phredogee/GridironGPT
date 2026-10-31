@@ -156,6 +156,156 @@ Ranking explanations explain an existing score rather than rescoring it. Tier an
 
 Core Cortex persistence uses repository-backed JSON/JSONL implementations for event history, player scorecards, deduplication state, score history, and ingestion-run observability. Replay reconstructs persisted decision history rather than rerunning the original source through Cortex.
 
+## DFS Capstone — DraftKings Projection Architecture (Version 9)
+
+### Purpose
+
+The DFS extension develops machine-learning projections for DraftKings-style daily fantasy football while preserving GridironGPT's existing season-long fantasy functionality.
+
+DraftKings projections are currently experimental and are not integrated into the production ranking system.
+
+### Data Pipeline
+
+The DraftKings modeling pipeline builds on the existing nflverse historical player-week dataset.
+
+```text
+nflverse historical player statistics (2020–2025)
+                    |
+                    v
+Existing player-week preprocessing
+                    |
+                    v
+Historical offensive modeling dataset
+                    |
+                    v
+DraftKings proxy scoring
+                    |
+                    v
+DraftKings historical scoring dataset
+                    |
+                    v
+DraftKings-specific feature engineering
+                    |
+                    v
+Experimental DraftKings projection models
+                    |
+                    v
+Validation and model comparison
+```
+
+The existing preprocessing pipeline is implemented in:
+
+`scripts/build_dfs_player_week_dataset.py`
+
+DraftKings-specific processing is implemented in:
+
+* `scripts/build_dfs_dk_scoring_targets.py`
+* `scripts/build_dfs_dk_features.py`
+
+The pipeline preserves the original historical datasets rather than overwriting them.
+
+### Historical Scoring
+
+DraftKings-style offensive scoring is implemented in:
+
+`gridiron_streamlit_demo/dk_scoring.py`
+
+The scoring implementation includes passing, rushing, and receiving statistics, applicable yardage bonuses, and a proxy calculation for incomplete historical records.
+
+The historical target is stored in:
+
+`dk_points_proxy`
+
+The proxy is not equivalent to verified official DraftKings scoring because some historical scoring components are unavailable or unresolved.
+
+Known limitations include incomplete fumble-related scoring, two-point conversions, and special-teams touchdown treatment.
+
+### Feature Engineering
+
+The existing player-week pipeline generates historical lagged and rolling features using player-season grouping and chronological ordering.
+
+Current-game observations are excluded through a one-game shift before historical calculations.
+
+Version 9 adds three DraftKings-specific features:
+
+* `dk_pass_300_rate_prev5`
+* `dk_rush_100_rate_prev5`
+* `dk_rec_100_rate_prev5`
+
+Each feature measures the frequency of reaching its respective yardage threshold during the previous five recorded games.
+
+All 35,515 historical records passed reconciliation against the intended shifted-rolling calculations.
+
+The dataset retains 3,685 cold-start records with missing historical feature values.
+
+The observed feature calculations have been reviewed, but complete end-to-end feature-availability validation remains outstanding.
+
+### Model Architecture
+
+Version 9 uses the existing scikit-learn preprocessing and Random Forest architecture.
+
+The experimental DraftKings models are trained separately from the existing Phase 3 standard-PPR model.
+
+Training and validation use chronological season boundaries:
+
+| Dataset       | Seasons   |
+| ------------- | --------- |
+| Training      | 2020–2023 |
+| Validation    | 2024      |
+| Reserved test | 2025      |
+
+Version 9 model artifacts are stored under:
+
+`data/dfs/models/phase4_dk/`
+
+The original Phase 3 model artifacts remain unchanged.
+
+### Model Evaluation
+
+All Version 9 model comparisons use the same 2024 validation records and DraftKings proxy target.
+
+| Model                                  |    MAE |   RMSE |
+| -------------------------------------- | -----: | -----: |
+| Phase 3 tuned PPR model                | 4.7546 | 6.5980 |
+| DraftKings proxy Random Forest         | 4.7717 | 6.5887 |
+| DraftKings bonus-feature Random Forest | 4.7818 | 6.5991 |
+
+The experiments have not established a meaningful accuracy advantage for DraftKings-specific training or the additional historical bonus-frequency features.
+
+The initial DraftKings proxy Random Forest remains the Version 9 baseline.
+
+The 2025 season is reserved for independent evaluation, subject to verification that it was not used during model selection or tuning.
+
+### Production Integration Boundary
+
+Experimental DraftKings projections must remain separate from the authoritative production fantasy ranking score.
+
+Future integration must follow these requirements:
+
+* Preserve the existing season-long projection and ranking functionality.
+* Expose DraftKings predictions through a dedicated modeling or domain-service interface.
+* Keep scoring rules and model inference outside Streamlit presentation code.
+* Distinguish model projections from observed historical scoring.
+* Clearly label proxy-derived projections and their limitations.
+* Preserve existing DraftKings salary-cap, roster, and lineup-optimization rules.
+* Retain human approval before lineup decisions are finalized.
+* Require regression testing before enabling a new model in the production dashboard.
+
+The existing Version 8 DFS dashboard remains unchanged by Version 9 model experiments.
+
+### Outstanding Work
+
+* Investigate missing historical scoring components.
+* Verify official DraftKings scoring treatment for relevant special-teams events.
+* Evaluate the reliability of the historical scoring proxy.
+* Complete end-to-end feature leakage and availability checks.
+* Confirm that 2025 remains an independent test season.
+* Conduct final model evaluation.
+* Define model-selection and deployment criteria.
+* Integrate an approved projection model into the DFS dashboard without changing season-long functionality.
+
+---
+
 ## Extension Rules
 
 - New ranking evidence enters through the production scorer with normalization and provenance.

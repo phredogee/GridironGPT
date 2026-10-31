@@ -1,5 +1,102 @@
 # Changelog
 
+## 2026-10-31 — DFS Version 9: DraftKings Projection Modeling
+
+### Added
+
+* Implemented DraftKings-style historical fantasy-point scoring with explicit support for passing, rushing, and receiving yardage bonuses.
+* Added a DraftKings scoring proxy for historical records with incomplete scoring statistics.
+* Added unit tests covering complete and proxy scoring calculations.
+* Created `scripts/build_dfs_dk_scoring_targets.py` to generate historical DraftKings proxy targets.
+* Generated a DraftKings proxy dataset containing 35,515 player-week records from the 2020–2025 NFL regular seasons.
+* Created `scripts/train_dfs_dk_proxy_models.py` to train a DraftKings-specific Random Forest.
+* Created `scripts/build_dfs_dk_features.py` to calculate historical DraftKings bonus-frequency features.
+* Added three historical features:
+
+  * `dk_pass_300_rate_prev5`
+  * `dk_rush_100_rate_prev5`
+  * `dk_rec_100_rate_prev5`
+* Created `scripts/train_dfs_dk_bonus_model.py` to evaluate the additional features.
+
+### Data Quality and Validation
+
+* Audited reconstructed fantasy scoring against the original nflverse PPR values.
+* Confirmed exact scoring reconciliation for 32,407 of 35,515 records (91.25%).
+* Identified 3,108 records with scoring discrepancies.
+* Identified a 53.45% discrepancy rate among quarterback records.
+* Preserved 3,685 cold-start player-week records.
+* Verified that the DraftKings feature dataset contains no duplicate player-games.
+* Confirmed that all bonus-frequency features fall between 0 and 1.
+* Confirmed that cold-start records retain missing historical feature values.
+* Reconciled all 35,515 records against the intended shifted-rolling bonus-frequency calculations.
+* Reviewed the existing player-season grouping, chronological ordering, and previous-game feature construction.
+
+### Model Experiments
+
+Trained models using the 2020–2023 seasons and evaluated them on the 2024 validation season.
+
+All comparison metrics below use the DraftKings proxy target.
+
+| Model                                    | Validation MAE | Validation RMSE |
+| ---------------------------------------- | -------------: | --------------: |
+| Phase 3 tuned PPR model                  |         4.7546 |          6.5980 |
+| Version 9 DK proxy Random Forest         |         4.7717 |          6.5887 |
+| Version 9 DK bonus-feature Random Forest |         4.7818 |          6.5991 |
+
+The DraftKings-specific models did not demonstrate a meaningful overall accuracy improvement over the existing PPR model.
+
+Adding historical yardage-bonus frequencies slightly increased validation error relative to the initial DraftKings proxy model.
+
+### Architectural Boundary
+
+DraftKings-specific model development remains separate from the existing season-long fantasy projection pipeline.
+
+The original Phase 3 model and its artifacts remain unchanged.
+
+Version 9 experimental models are stored under:
+
+`data/dfs/models/phase4_dk/`
+
+The existing Streamlit dashboard and lineup optimization workflow remain unchanged by these experiments.
+
+The historical DraftKings proxy target is an approximation, not a verified reproduction of official DraftKings fantasy scoring.
+
+The 2025 season remains reserved for independent evaluation, subject to confirming that it was not used in earlier model selection.
+
+### Known Limitations
+
+* Historical scoring inputs do not currently include all fumble-related statistics.
+* Two-point conversion scoring is incomplete.
+* Special-teams touchdown treatment requires further verification.
+* Quarterback scoring discrepancies require additional investigation.
+* Historical bonus-frequency features have not demonstrated incremental predictive value.
+* Complete end-to-end feature-availability validation remains outstanding.
+* No Version 9 model has been approved for production dashboard integration.
+
+### Validation
+
+```text
+DraftKings scoring unit tests: 4 passed
+
+Historical DK proxy records: 35,515
+Exact PPR reconciliation: 91.25%
+
+Feature validation:
+- Duplicate player-games: 0
+- Invalid bonus-frequency values: 0
+- Historical feature mismatches: 0
+
+2024 DK proxy model:
+MAE:  4.7717
+RMSE: 6.5887
+
+2024 DK bonus-feature model:
+MAE:  4.7818
+RMSE: 6.5991
+```
+
+---
+
 ## 2026-08-31 — Decision Center Canonical Player Pool
 
 ### Fixed
@@ -141,3 +238,9 @@ Added Supabase-backed live signal loading, duplicate-safe article persistence, s
 ## Historical Milestones
 
 Repository history preserves the detailed development sequence for Cortex foundation, persistent intelligence, semantic propagation, nflverse integration, evidence reasoning, multidimensional scoring, ingestion reliability, football context, Cortex Explorer, knowledge-graph work, event-bus observability, Replay, ranking integration, projection experiments, and intermediate regression checkpoints.
+
+### Version 9 — Final Regression Validation (2026-10-31)
+- Full regression suite passed: 1,015 tests, zero failures.
+- Fixed a date-sensitive Cortex football-context integration test by using a fixed reference date.
+- Production football scheduling behavior remains unchanged.
+- DraftKings proxy and bonus-feature models remain experimental; no production model replacement.

@@ -24,8 +24,10 @@ pytest -q
 Current verified checkpoint:
 
 ```text
-878 passed
+990 passed
 ```
+
+Historical full-suite checkpoint. The complete regression suite must be rerun before approving Version 9 integration.
 
 ## Draft Assistant Tests
 
@@ -82,6 +84,157 @@ Live provider availability can make this less deterministic than the unit/integr
 ```bash
 pytest tests/test_commissioner_suite.py tests/test_league_exports.py -v
 ```
+
+## DFS Capstone — Version 9 Development Commands
+
+The DFS capstone is developed on the `dfs-capstone` branch.
+
+These commands assume execution from the repository directory containing the `scripts/` and `gridiron_streamlit_demo/` directories, with the Python virtual environment activated.
+
+### Confirm DFS Development Branch
+
+```bash
+git branch --show-current
+git status --short
+```
+
+Expected development branch:
+
+```text
+dfs-capstone
+```
+
+Do not switch branches with uncommitted changes unless those changes have been safely preserved.
+
+### Build Historical Player-Week Dataset
+
+```bash
+python scripts/build_dfs_player_week_dataset.py
+```
+
+This script builds the canonical historical player-week data used by the DFS modeling pipeline.
+
+Historical source coverage: 2020–2025 NFL regular seasons.
+
+### Build DraftKings Scoring Targets
+
+```bash
+python scripts/build_dfs_dk_scoring_targets.py
+```
+
+Expected output:
+
+```text
+data/dfs/processed/dfs_offense_dk_proxy_2020_2025_reg.parquet
+```
+
+The historical target is `dk_points_proxy`.
+
+This target approximates DraftKings offensive fantasy scoring and does not represent verified official DraftKings results.
+
+### Build DraftKings Bonus Features
+
+```bash
+python scripts/build_dfs_dk_features.py
+```
+
+Expected output:
+
+```text
+data/dfs/processed/dfs_offense_dk_features_2020_2025_reg.parquet
+```
+
+Additional features:
+
+* `dk_pass_300_rate_prev5`
+* `dk_rush_100_rate_prev5`
+* `dk_rec_100_rate_prev5`
+
+These features are calculated using previous-game observations.
+
+### Train DraftKings Proxy Baseline
+
+```bash
+python scripts/train_dfs_dk_proxy_models.py
+```
+
+Primary model artifact:
+
+```text
+data/dfs/models/phase4_dk/dk_proxy_random_forest.joblib
+```
+
+Recorded 2024 validation results:
+
+| Metric |  Value |
+| ------ | -----: |
+| MAE    | 4.7717 |
+| RMSE   | 6.5887 |
+
+### Train DraftKings Bonus-Feature Experiment
+
+```bash
+python scripts/train_dfs_dk_bonus_model.py
+```
+
+Experimental model artifact:
+
+```text
+data/dfs/models/phase4_dk/bonus_experiment/dk_bonus_random_forest.joblib
+```
+
+Recorded 2024 validation results:
+
+| Metric |  Value |
+| ------ | -----: |
+| MAE    | 4.7818 |
+| RMSE   | 6.5991 |
+
+The bonus-feature model did not improve overall validation accuracy relative to the DraftKings proxy baseline.
+
+Neither Version 9 model has been approved for production deployment.
+
+### Run DraftKings Scoring Tests
+
+```bash
+PYTHONPATH=gridiron_streamlit_demo:. python -m pytest -q gridiron_streamlit_demo/test_dk_scoring.py
+```
+
+Last recorded Version 9 result:
+
+```text
+4 passed
+```
+
+### Run Full Regression Suite
+
+```bash
+python -m pytest -q
+```
+
+The last recorded full-suite checkpoint predates Version 9.
+
+A fresh full regression run is required before integration or deployment.
+
+### Inspect Version 9 Changes
+
+```bash
+git status --short
+git diff --stat
+git diff --check
+```
+
+Review modified files before staging or committing.
+
+Avoid staging generated datasets, trained model artifacts, backups, downloaded archives, or Windows `Zone.Identifier` files unless explicitly intended.
+
+### Version 9 Integration Boundary
+
+The existing season-long ranking and draft functionality must remain unchanged.
+
+The DraftKings projection models are experimental and are not connected to the production DFS dashboard.
+
+Any future integration requires independent model evaluation, regression testing, and verification of existing lineup optimization constraints.
 
 ## Recommended Development Checkpoint
 

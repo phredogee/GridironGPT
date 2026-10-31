@@ -91,6 +91,98 @@ Later reuse the player-evaluation foundation for:
 
 These should reuse production player intelligence while introducing schedule and roster context as separate decision layers.
 
+## DFS Capstone — DraftKings and FanDuel
+
+The DFS capstone extends GridironGPT with daily fantasy projections, salary-based player evaluation, and lineup optimization.
+
+DFS development remains separate from the existing season-long fantasy ranking system. Existing draft, waiver, roster, and commissioner functionality must remain intact.
+
+### Phase 1 — Data Acquisition and Preparation
+
+* [x] Acquire historical nflverse player-week data for the 2020–2025 NFL seasons.
+* [x] Build the canonical historical player-week dataset.
+* [x] Perform data-quality checks and exploratory analysis.
+* [x] Create historical rolling and lagged performance features.
+* [x] Establish baseline fantasy-point projection metrics.
+
+### Phase 2 — Initial Machine-Learning Models
+
+* [x] Establish chronological training, validation, and test season boundaries.
+* [x] Train and evaluate the initial fantasy-point projection models.
+* [x] Tune the Phase 3 Random Forest model.
+* [x] Preserve the tuned Phase 3 model as a separate artifact.
+* [ ] Complete final independent test-season evaluation after verifying that the reserved season was not used for model selection.
+
+### Phase 3 — DFS Dashboard and Lineup Optimization
+
+* [x] Implement a Streamlit DFS demonstration dashboard.
+* [x] Support DraftKings slate CSV imports.
+* [x] Implement salary-cap and roster-constrained lineup optimization.
+* [x] Add player lock and exclusion controls.
+* [x] Add kickoff-related lineup restrictions.
+* [x] Preserve human review and approval of lineup decisions.
+* [ ] Verify live DraftKings salary ingestion and slate completeness.
+* [ ] Validate FanDuel-specific salary ingestion, roster rules, and scoring.
+* [ ] Complete production-readiness testing for DFS workflows.
+
+### Phase 4 — DraftKings Projection Modeling (Version 9)
+
+**Historical scoring**
+
+* [x] Implement DraftKings-style offensive scoring.
+* [x] Implement a historical scoring proxy for incomplete records.
+* [x] Generate 35,515 historical DraftKings proxy player-week targets.
+* [x] Add scoring unit tests.
+* [x] Audit reconstructed scoring against nflverse PPR values.
+* [ ] Investigate the 3,108 scoring reconciliation discrepancies.
+* [ ] Resolve or explicitly account for missing scoring components.
+* [ ] Verify the applicable DraftKings special-teams scoring rules.
+* [ ] Establish an acceptable historical scoring-target quality threshold.
+
+**Feature engineering**
+
+* [x] Implement historical passing, rushing, and receiving yardage-bonus frequency features.
+* [x] Verify that bonus-frequency features remain between 0 and 1.
+* [x] Confirm that cold-start records are preserved.
+* [x] Reconcile historical feature calculations across all 35,515 records.
+* [ ] Complete end-to-end feature availability and leakage verification.
+
+**Model experimentation**
+
+* [x] Train the initial DraftKings proxy Random Forest.
+* [x] Evaluate the DraftKings proxy model on the 2024 validation season.
+* [x] Compare the existing Phase 3 model against the same DraftKings proxy target.
+* [x] Train and evaluate the bonus-feature Random Forest.
+* [x] Document the lack of meaningful overall improvement from the Version 9 experiments.
+* [ ] Confirm that 2025 was not used for model selection or tuning.
+* [ ] Conduct independent 2025 test evaluation.
+* [ ] Establish model-selection and deployment acceptance criteria.
+
+### Phase 5 — Model Integration and Validation
+
+* [ ] Define a dedicated DFS model inference interface.
+* [ ] Connect an approved projection model to the DFS dashboard.
+* [ ] Ensure the dashboard distinguishes projected points from historical observations.
+* [ ] Display relevant model limitations and projection provenance.
+* [ ] Verify lineup optimization using approved model projections.
+* [ ] Validate salary-cap, roster, lock, exclusion, and kickoff constraints.
+* [ ] Verify that season-long production rankings remain unchanged.
+* [ ] Run the full regression suite.
+* [ ] Complete end-to-end DFS workflow testing.
+
+### Phase 6 — Future DFS Enhancements
+
+* [ ] Improve early-season and cold-start projections.
+* [ ] Evaluate alternative projection models and additional predictive features.
+* [ ] Add position-specific model evaluation and error analysis.
+* [ ] Improve salary-adjusted player value analysis.
+* [ ] Expand FanDuel support.
+* [ ] Explore lineup diversification and contest-specific optimization strategies.
+* [ ] Add historical lineup backtesting using verified slate salaries and scoring.
+* [ ] Evaluate projection uncertainty and risk-aware lineup construction.
+
+---
+
 ## Intelligence Quality Improvements
 
 - Measure ranking quality against season outcomes before large weight changes.

@@ -80,6 +80,10 @@ def test_facade_explanation_includes_real_football_context(tmp_path):
         football_season=2026,
     )
 
+    # Keep the synthetic Week 1 schedule independent of the system date.
+    facade.engine.football_context_service.schedule_service.clock = (
+        lambda: datetime(2026, 9, 1, tzinfo=timezone.utc)
+    )
     result = facade.process_event(
         RawEvent(
             headline="C.J. Stroud continues preparing for the 2026 season",
