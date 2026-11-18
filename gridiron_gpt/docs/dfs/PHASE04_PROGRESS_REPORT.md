@@ -58,6 +58,26 @@ selections and removed the lineup export button.
 - SciPy 1.18.1
 - Project-local .venv
 
+## Trained model integration
+
+The Phase 3 Random Forest model and processed historical dataset
+were added to the Phase 4 project under data/dfs.
+
+The historical workflow generated 355 predictions for 2025 Week 1
+without version warnings using scikit-learn 1.8.0, now pinned in
+the demo requirements.
+
+Predictions were verified in the Player Projections interface.
+The exported CSV contained 355 rows with player names, positions,
+projected PPR, actual PPR, and absolute error, with no blank fields.
+
+The main and demo test suites passed together after this change,
+with the external phredenv test still excluded.
+
+This demonstrates historical model execution and export.
+Model-driven lineup optimization and live DraftKings projections
+were not validated.
+
 ## Limitations
 
 Synthetic points validate software behavior, not forecasting

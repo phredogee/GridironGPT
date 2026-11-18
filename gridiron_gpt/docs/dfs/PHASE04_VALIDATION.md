@@ -75,3 +75,24 @@ From /home/phredo/projects/gridirongpt-phase04/gridiron_gpt:
 
 The supplied validation checklist does not prescribe public hosting.
 gridirongpt-classroom was outside the scope of this work.
+
+## Trained model integration
+
+The historical workflow was verified using the copied Phase 3
+Random Forest model and processed player-week dataset.
+
+- scikit-learn pinned to 1.8.0 to match the saved model.
+- Direct workflow generated 355 predictions for 2025 Week 1
+  without model-version warnings.
+- Predictions appeared in the Player Projections interface.
+- Exported historical CSV contained 355 rows with Player, Pos,
+  Projected PPR, Actual PPR, and Absolute error columns.
+- No blank values were found in those exported columns.
+- Main and demo test suites passed together after the dependency
+  change, with the external phredenv test still excluded.
+
+This verifies historical model execution and export. It does not
+establish live DraftKings forecasts or model-driven lineup
+optimization. Predictions remain standard-PPR estimates.
+
+The model and processed dataset are included under data/dfs.
