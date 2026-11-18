@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta, timezone
-
+from functools import partial
+from gridiron_gpt.football_state.services.schedule_state_service import ScheduleStateService
 from gridiron_cortex.facade.cortex_facade import CortexFacade
 from gridiron_cortex.models.raw_event import RawEvent
 from gridiron_gpt.football_state.models.game_state import CanonicalGameState
@@ -7,8 +8,7 @@ from gridiron_gpt.football_state.models.player_state import CanonicalPlayerState
 from gridiron_gpt.football_state.repositories.jsonl_game_state_repository import JsonlGameStateRepository
 from gridiron_gpt.football_state.repositories.jsonl_player_state_repository import JsonlPlayerStateRepository
 
-
-def test_facade_explanation_includes_real_football_context(tmp_path):
+def test_facade_explanation_includes_real_football_context(tmp_path, monkeypatch):
     football_state_dir = tmp_path / "football_state"
     cortex_dir = tmp_path / "cortex"
 
@@ -72,6 +72,14 @@ def test_facade_explanation_includes_real_football_context(tmp_path):
         "position": "QB",
         "aliases": ["C.J. Stroud", "CJ Stroud"],
     }]
+
+    monkeypatch.setattr(
+        "gridiron_cortex.facade.cortex_facade.ScheduleStateService",
+        partial(
+            ScheduleStateService,
+            clock=lambda: datetime(2026, 9, 1, tzinfo=timezone.utc),
+        ),
+    )
 
     facade = CortexFacade(
         data_directory=cortex_dir,
