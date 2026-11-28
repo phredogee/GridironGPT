@@ -186,3 +186,45 @@ These should reuse production player intelligence while introducing schedule and
 - Preserve Classroom Edition.
 - Avoid unnecessary feature expansion before presentation.
 - Prioritize reliability, reproducibility, and documentation.
+
+### Phase 5 Regression Testing Progress (2026-11-28)
+
+#### Completed
+
+- [x] Create dedicated Phase 5 virtual environment.
+- [x] Install application and testing dependencies.
+- [x] Identify missing semantic retrieval dependencies.
+- [x] Install CPU-only PyTorch.
+- [x] Resolve Click dependency version conflict.
+- [x] Update main requirements file.
+- [x] Verify dependency integrity.
+- [x] Validate revised dependency resolution through dry run.
+- [x] Pass all 13 focused DFS tests.
+- [x] Pass all 1,014 broader regression tests.
+- [x] Pass combined suite of 1,027 tests.
+
+#### Remaining
+
+- [ ] Complete documentation updates and GitHub backup.
+- [ ] Review portable application security and contents.
+- [ ] Complete relocated application functional testing.
+- [ ] Prepare reproducible portable build procedure.
+- [ ] Complete application usability and peer testing.
+- [ ] Create end-user guide.
+- [ ] Complete final technical report.
+- [ ] Prepare portfolio materials.
+- [ ] Create final presentation slides.
+- [ ] Prepare backup demonstration materials.
+- [ ] Validate physical USB deployment.
+- [ ] Verify compatibility on another Windows computer.
+- [ ] Rehearse live presentation.
+- [ ] Deliver December 4 presentation.
+- [ ] Submit final deliverables by December 5 at 11:59 PM.
+
+#### Schedule Status
+
+Automated regression testing was completed on November 28,
+one day ahead of the planned schedule.
+
+The remaining validation and presentation milestones are
+still required before final delivery.

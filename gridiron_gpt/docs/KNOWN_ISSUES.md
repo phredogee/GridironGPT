@@ -169,3 +169,61 @@ This is the protected regression boundary for the current roster-aware Draft Ass
 - FanDuel integration is not implemented.
 - Profitability has not been established.
 - CSV exports are research artifacts.
+
+### Phase 5 Regression Testing Issues (2026-11-28)
+
+#### Resolved: Missing Semantic Retrieval Dependencies
+
+- Severity: Medium.
+- Missing sentence-transformers prevented broader test collection.
+- Installed CPU-only PyTorch 2.15.0+cpu.
+- Installed sentence-transformers 6.3.0.
+- Installed transformers 5.23.0.
+- Updated requirements.txt with missing dependency declarations.
+- Resolution verified through successful regression testing.
+
+#### Resolved: Click Dependency Version Conflict
+
+- Severity: Medium.
+- Original requirement pinned Click to 8.2.1.
+- Hugging Face Hub requires Click >=8.4.2 and <9.0.0.
+- Updated requirements.txt to Click 8.5.1.
+- Dependency integrity and regression testing passed.
+
+#### Open: Starlette Deprecation Warning
+
+- Severity: Low.
+- Starlette testclient references anyio.abc.BlockingPortal.
+- Warning does not prevent successful test execution.
+- Defer dependency upgrades until after final presentation.
+
+#### Open: External Profile Builder Dependency
+
+- Severity: Low for the capstone DFS workflow.
+- tests/test_profile_builder.py requires external phredenv code.
+- Test remains excluded from the combined regression suite.
+- Complete repository test coverage is not claimed.
+
+#### Open: Clean Installation Reproducibility
+
+- Severity: Medium.
+- Revised dependency resolution dry run passed.
+- Consolidated installation procedure requires separate validation.
+- Transitive dependencies are not fully locked.
+
+#### Open: Portable Windows Environment Differences
+
+- Severity: Low.
+- WSL uses NumPy 2.4.2 and Python 3.13.5.
+- Portable Windows uses NumPy 2.5.5 and Python 3.12.9.
+- Environments require independent functional validation.
+- Physical USB and classroom compatibility remain unverified.
+
+#### Validation Summary
+
+- Combined regression suite: 1,027 passed.
+- Failed tests: zero.
+- Execution time: 19.20 seconds.
+- Warnings: one.
+- Dependency integrity: passed.
+- No application source code changes required.

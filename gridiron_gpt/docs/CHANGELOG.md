@@ -192,3 +192,48 @@ Repository history preserves the detailed development sequence for Cortex founda
 - Classroom Edition remains unchanged.
 - Season-long fantasy football development remains
   outside the scope of these packaging changes.
+
+## 2026-11-28 - Phase 5 Regression Testing and Dependency Corrections
+
+### Added
+
+- Dedicated Phase 5 Python 3.13.5 virtual environment.
+- Sentence Transformers 6.3.0 dependency declaration.
+- Transformers 5.23.0 dependency declaration.
+- CPU-only PyTorch 2.15.0 development dependency.
+
+### Changed
+
+- Updated Click from 8.2.1 to 8.5.1 to satisfy
+  Hugging Face Hub dependency requirements.
+- Preserved scikit-learn 1.8.0 for trained model compatibility.
+- Maintained separate WSL and portable Windows environments.
+
+### Fixed
+
+- Missing semantic retrieval dependencies that prevented
+  broader regression test collection.
+- Incompatible Click pin in the revised dependency configuration.
+
+### Validated
+
+- Dependency integrity: passed.
+- Revised dependency resolution dry run: passed.
+- Focused DFS regression tests: 13 passed.
+- Broader application regression tests: 1,014 passed.
+- Combined regression suite: 1,027 passed in 19.20 seconds.
+- Zero test failures.
+
+### Known Limitations
+
+- One non-blocking Starlette deprecation warning.
+- External profile-builder test remains excluded.
+- Separate clean installation of revised requirements pending.
+- Physical USB and classroom computer validation pending.
+
+### Preserved
+
+- Phase 4 workspace and submission.
+- Classroom Edition workspace.
+- Portable Windows runtime.
+- Existing application source code.

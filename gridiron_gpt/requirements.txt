@@ -1,4 +1,4 @@
-click==8.2.1
+click==8.5.1
 faiss-cpu==1.13.2
 fastapi==0.116.1
 feedparser==6.0.12
@@ -19,3 +19,6 @@ rich==14.3.3
 streamlit
 supabase
 uvicorn==0.35.0
+
+sentence-transformers==6.3.0
+transformers==5.23.0

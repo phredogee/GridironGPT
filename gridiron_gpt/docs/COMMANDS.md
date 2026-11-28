@@ -207,3 +207,93 @@ failed directories, and mismatches.
   link correction before Windows distribution.
 - Physical USB and classroom compatibility tests
   remain pending.
+
+### Phase 5 Development Environment and Regression Testing (2026-11-28)
+
+#### Navigate to Phase 5 Workspace
+
+```bash
+cd ~/projects/gridirongpt-phase05/gridiron_gpt/gridiron_gpt
+```
+
+#### Create Dedicated Virtual Environment
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+#### Verify Environment
+
+```bash
+git branch --show-current
+python --version
+which python
+```
+
+#### Install CPU-Only PyTorch
+
+```bash
+python -m pip install "torch==2.15.0+cpu" \
+    --index-url https://download.pytorch.org/whl/cpu
+```
+
+#### Install Application and Testing Dependencies
+
+```bash
+python -m pip install \
+    -r requirements.txt \
+    -r requirements-dev.txt \
+    -r gridiron_streamlit_demo/requirements.txt \
+    "streamlit==1.67.0" \
+    "scipy==1.18.1"
+```
+
+#### Verify Dependency Integrity
+
+```bash
+python -m pip check
+```
+
+Expected result: No broken requirements found.
+
+#### Run Focused DFS Tests
+
+```bash
+python -m pytest \
+    gridiron_streamlit_demo/test_phase4.py \
+    gridiron_streamlit_demo/test_dk_scoring.py -v
+```
+
+Validated result: 13 passed in 3.36 seconds.
+
+#### Run Broader Regression Tests
+
+```bash
+python -m pytest tests/ \
+    --ignore=tests/test_profile_builder.py -q
+```
+
+Validated result: 1,014 passed, 1 warning in 18.43 seconds.
+
+#### Run Combined Regression Suite
+
+```bash
+python -m pytest tests/ \
+    gridiron_streamlit_demo/test_phase4.py \
+    gridiron_streamlit_demo/test_dk_scoring.py \
+    --ignore=tests/test_profile_builder.py -q
+```
+
+Validated result: 1,027 passed, 1 warning in 19.20 seconds.
+
+#### Reproducibility Notes
+
+- Python 3.13.5 was used for WSL regression testing.
+- CPU-only PyTorch avoids unnecessary CUDA dependencies.
+- Revised requirements passed dependency resolution dry run.
+- The consolidated installation procedure above has not yet
+  been tested in a separate clean environment.
+- The external profile-builder test remains excluded.
+- These commands apply to WSL development, not the portable
+  Windows runtime.

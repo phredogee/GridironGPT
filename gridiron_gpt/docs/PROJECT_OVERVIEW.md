@@ -137,3 +137,32 @@ The next Draft Assistant milestone is **positional scarcity / tier-drop awarenes
 - Classroom computer compatibility remains unverified.
 - Unrelated functionality affected by the excluded embeddings
   link has not been fully evaluated.
+
+### Phase 5 Automated Regression Validation (2026-11-28)
+
+A dedicated Python 3.13.5 virtual environment was created for
+Phase 5 development and testing.
+
+Final combined regression results:
+
+- Focused DFS tests: 13 passed.
+- Broader application tests: 1,014 passed.
+- Combined results: 1,027 passed, zero failures.
+- Combined execution time: 19.20 seconds.
+- Test pass rate: 100% of executed tests.
+- Dependency integrity: passed.
+- Revised dependency resolution dry run: passed.
+
+Missing dependency declarations were identified and corrected.
+No application source code changes were required to achieve
+the successful regression results.
+
+Validation limitations:
+
+- One non-blocking Starlette deprecation warning remains.
+- tests/test_profile_builder.py remains excluded due to an
+  external phredenv dependency.
+- Revised dependency resolution was validated through a dry run,
+  not a separate clean installation.
+- Physical USB and classroom computer compatibility remain
+  unverified.
