@@ -141,3 +141,54 @@ Added Supabase-backed live signal loading, duplicate-safe article persistence, s
 ## Historical Milestones
 
 Repository history preserves the detailed development sequence for Cortex foundation, persistent intelligence, semantic propagation, nflverse integration, evidence reasoning, multidimensional scoring, ingestion reliability, football context, Cortex Explorer, knowledge-graph work, event-bus observability, Replay, ranking integration, projection experiments, and intermediate regression checkpoints.
+
+---
+
+## 2026-11-28 - Phase 5 Portable Windows Build
+
+### Added
+- Dedicated phase05-final development branch.
+- Portable Python 3.12.9 Windows runtime.
+- Isolated application dependencies.
+- Double-click START_GRIDIRONGPT.bat launcher.
+- Portable Windows staging directory.
+- Presentation, technical report, documentation,
+  and backup demonstration directories.
+
+### Changed
+- Configured native Windows execution.
+- Configured Streamlit localhost port 8505.
+- Disabled Streamlit usage statistics.
+- Replaced 21 symbolic links with physical copies
+  within the Windows portable package.
+
+### Fixed
+- Windows file-copy failures caused by symbolic links.
+- Portable runtime exposure to system Python packages.
+
+### Validation
+- Native Windows startup: passed.
+- Double-click launcher: passed.
+- Offline synthetic lineup optimization: passed.
+- Salary cap enforcement: passed.
+- Human-in-the-loop approval: passed.
+- Historical Random Forest execution: passed.
+- Historical prediction export: 355 records.
+- Offline CSV downloads: passed.
+- Windows reparse point inspection: passed.
+- Robocopy transfer: 15,469 files, zero failures.
+- Relocated application startup: passed.
+
+### Known Limitations
+- One broken embeddings link excluded from portable package.
+- Original repository symbolic links remain unchanged.
+- Full relocated regression testing requires confirmation.
+- Physical USB execution remains untested.
+- Classroom computer compatibility remains unverified.
+- Final automated regression testing remains pending.
+
+### Preservation
+- Phase 4 submission remains unchanged.
+- Classroom Edition remains unchanged.
+- Season-long fantasy football development remains
+  outside the scope of these packaging changes.

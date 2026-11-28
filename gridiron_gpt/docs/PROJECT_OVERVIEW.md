@@ -93,3 +93,47 @@ This checkpoint includes Best Fit service tests, Best Fit view-model tests, live
 ## Current Development Direction
 
 The next Draft Assistant milestone is **positional scarcity / tier-drop awareness**: quantify how much worse the next realistic option at a position becomes if the user waits. Scarcity remains advisory-only and will be tested independently before it influences Best Fit explanations or fit scoring.
+
+## Phase 5 - Final Capstone Delivery (2026-11-28)
+
+### Objectives
+- Deliver a functional, portable DFS research application.
+- Support offline operation on Windows.
+- Demonstrate historical machine learning predictions.
+- Demonstrate constrained DraftKings lineup optimization.
+- Preserve human-in-the-loop lineup approval.
+- Prepare final technical documentation and presentation.
+
+### Completed Milestones
+- Created isolated phase05-final development branch.
+- Established portable Python 3.12.9 Windows runtime.
+- Installed isolated application dependencies.
+- Validated native Windows execution.
+- Created double-click application launcher.
+- Passed offline DFS functionality testing.
+- Generated 355 historical player predictions.
+- Resolved 21 Windows-incompatible symbolic links.
+- Excluded one broken embeddings link from portable package.
+- Successfully copied portable package with zero failures.
+- Confirmed application startup from relocated directory.
+
+### Remaining Deliverables
+- Complete relocated functional regression testing.
+- Complete final automated testing.
+- Verify USB execution and classroom compatibility.
+- Complete user guide and technical report.
+- Prepare presentation and backup demonstration.
+- Rehearse live presentation.
+- Package final submission.
+
+### Important Dates
+- Live presentation: December 4, 2026.
+- Final submission: December 5, 2026, 11:59 PM.
+
+### Scope and Limitations
+- Synthetic slate data is intended for research and demonstration.
+- Historical predictions are not live forecasts.
+- FanDuel integration remains outside the validated scope.
+- Classroom computer compatibility remains unverified.
+- Unrelated functionality affected by the excluded embeddings
+  link has not been fully evaluated.

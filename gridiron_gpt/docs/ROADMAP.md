@@ -120,3 +120,69 @@ These should reuse production player intelligence while introducing schedule and
 6. Preserve a stable authoritative production board.
 7. Make contextual recommendations explainable.
 8. Maintain a passing regression suite after every significant implementation batch.
+
+---
+
+## Phase 5 - Final Capstone Delivery
+
+### November 28 - Portable Application
+- [x] Create dedicated Phase 5 branch.
+- [x] Establish portable Windows runtime.
+- [x] Install isolated dependencies.
+- [x] Create double-click launcher.
+- [x] Validate offline functionality.
+- [x] Resolve Windows symbolic link issues.
+- [x] Verify successful directory transfer.
+- [x] Verify relocated application startup.
+- [ ] Complete project documentation updates.
+
+### November 29 - Final Application Validation
+- [ ] Complete relocated functional regression testing.
+- [ ] Review application code and dependencies.
+- [ ] Run final automated regression tests.
+- [ ] Review portable package contents and security.
+- [ ] Document final validation results.
+
+### November 30 - Application Finalization
+- [ ] Address remaining defects.
+- [ ] Review user interface and usability.
+- [ ] Conduct peer testing where possible.
+- [ ] Finalize application release candidate.
+
+### December 1 - Final Documentation
+- [ ] Complete user guide.
+- [ ] Complete final technical report.
+- [ ] Prepare portfolio materials.
+- [ ] Document model results and limitations.
+
+### December 2 - Presentation Development
+- [ ] Create final PowerPoint presentation.
+- [ ] Prepare architecture diagrams.
+- [ ] Prepare model performance visualizations.
+- [ ] Develop live demonstration sequence.
+- [ ] Create backup demonstration materials.
+
+### December 3 - Presentation Readiness
+- [ ] Transfer application to USB drive.
+- [ ] Validate USB execution.
+- [ ] Test on another Windows computer if available.
+- [ ] Verify offline demonstration.
+- [ ] Rehearse 20-minute presentation.
+- [ ] Prepare potential Q&A responses.
+
+### December 4 - Live Presentation
+- [ ] Deliver formal capstone presentation.
+- [ ] Demonstrate working application.
+- [ ] Complete Q&A session.
+
+### December 5 - Final Submission
+- [ ] Verify all required deliverables.
+- [ ] Create final submission archive.
+- [ ] Verify archive integrity.
+- [ ] Submit to Canvas before 11:59 PM.
+
+### Scope Protection
+- Preserve Phase 4 submission.
+- Preserve Classroom Edition.
+- Avoid unnecessary feature expansion before presentation.
+- Prioritize reliability, reproducibility, and documentation.

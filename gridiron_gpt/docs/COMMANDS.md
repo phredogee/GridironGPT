@@ -100,3 +100,110 @@ git push origin develop/v1.1
 ```
 
 Do not force-push or overwrite the development branch when a normal fast-forward workflow is available.
+
+---
+
+## Phase 5 - Portable Windows Commands (2026-11-28)
+
+### Phase 5 Development Workspace (WSL)
+
+```bash
+cd ~/projects/gridirongpt-phase05/gridiron_gpt
+git branch --show-current
+git status --short
+```
+
+Expected branch: phase05-final.
+
+### Switch from Windows PowerShell to WSL
+
+```powershell
+wsl
+```
+
+### Return from WSL to Windows PowerShell
+
+```bash
+exit
+```
+
+### Portable Windows Runtime Verification (PowerShell)
+
+```powershell
+Set-Location C:\GridironGPT_Phase05
+.\runtime\python.exe --version
+```
+
+### Manual Application Startup (PowerShell)
+
+```powershell
+Set-Location C:\GridironGPT_Phase05\application\gridiron_gpt
+..\..\runtime\python.exe -m streamlit run gridiron_streamlit_demo/app.py --server.address 127.0.0.1 --server.port 8505 --browser.gatherUsageStats false
+```
+
+Application URL: http://127.0.0.1:8505
+
+### Standard Application Startup
+
+Double-click START_GRIDIRONGPT.bat.
+
+The launcher uses relative paths and does not require
+system-installed Python or WSL.
+
+### Stop Application
+
+Press Ctrl+C in the running application terminal.
+
+### Check Package Size (PowerShell)
+
+```powershell
+Set-Location C:\GridironGPT_Phase05
+$size = (Get-ChildItem -Recurse -File | Measure-Object -Property Length -Sum).Sum
+"{0:N2} GB" -f ($size / 1GB)
+```
+
+### Inspect Windows Reparse Points (PowerShell)
+
+```powershell
+Get-ChildItem "C:\GridironGPT_Phase05" -Recurse -Force -Attributes ReparsePoint |
+    Select-Object FullName, LinkType, Target
+```
+
+Expected result: no output.
+
+### Inspect Git Symbolic Links (WSL)
+
+```bash
+git ls-files -s | awk '$1 == "120000" {print $4}'
+```
+
+### Copy Portable Package (PowerShell)
+
+```powershell
+robocopy "C:\GridironGPT_Phase05" "C:\GridironGPT_USB_Test_v2" /E /R:1 /W:1
+```
+
+Inspect the Robocopy summary for failed files,
+failed directories, and mismatches.
+
+### Portable Build Validation
+
+- Launch application from a relocated directory.
+- Verify offline application startup.
+- Generate a valid nine-player synthetic lineup.
+- Verify salary cap enforcement.
+- Approve lineup and export CSV.
+- Generate historical 2025 Week 1 predictions.
+- Verify 355 historical prediction records.
+- Export historical prediction CSV.
+
+### Packaging Notes
+
+- Windows package contains physical copies of 21
+  originally symbolic-linked components.
+- One broken embeddings link is excluded.
+- Original repository symbolic links remain unchanged.
+- Rebuilding from Git requires repeating the symbolic
+  link correction before Windows distribution.
+- Physical USB and classroom compatibility tests
+  remain pending.

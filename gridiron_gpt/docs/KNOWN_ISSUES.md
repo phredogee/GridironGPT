@@ -115,3 +115,57 @@ Production deployment is not yet the current acceptance target. Authentication, 
 ```
 
 This is the protected regression boundary for the current roster-aware Draft Assistant architecture.
+
+---
+
+## Phase 5 - Portable Windows Known Issues (2026-11-28)
+
+### Resolved: Windows Symbolic Link Compatibility
+- PowerShell Copy-Item failed on Linux symbolic links.
+- Identified 22 symbolic links in the portable package.
+- Replaced 21 valid links with physical copies.
+- Excluded one broken embeddings link.
+- Verified absence of Windows reparse points.
+- Robocopy transferred 15,469 files with zero failures.
+- Original Git repository structure remains unchanged.
+
+### Open: Broken Embeddings Symbolic Link
+- Path: gridiron_gpt/gridiron_gpt/embeddings
+- Target: ../embeddings
+- Target does not exist in the Phase 5 workspace.
+- No direct embeddings references found in the DFS demo.
+- Excluded from the portable Windows package only.
+- Impact on unrelated application features remains unverified.
+
+### Open: USB Portability
+- Directory relocation and application startup passed.
+- Physical USB execution remains untested.
+- Different drive-letter compatibility requires validation.
+- Full relocated functional regression requires confirmation.
+
+### Open: Classroom Computer Compatibility
+- Windows x64 is the intended deployment environment.
+- Classroom security policies remain unknown.
+- Executable restrictions may prevent portable startup.
+- Backup demonstration materials will mitigate this risk.
+
+### Open: Build Reproducibility
+- Portable package was assembled manually.
+- Dependency versions have been documented.
+- Automated packaging and symbolic link resolution
+  remain future improvements.
+
+### Open: Final Regression Testing
+- Offline functional testing passed.
+- Final automated regression suite remains pending.
+- Unrelated season-long functionality has not been
+  fully validated in the portable environment.
+
+### Current DFS Scope Limitations
+- Synthetic slate projections are demonstration inputs.
+- Historical model predictions are not live forecasts.
+- Historical predictions and synthetic optimization
+  remain separate workflows.
+- FanDuel integration is not implemented.
+- Profitability has not been established.
+- CSV exports are research artifacts.
