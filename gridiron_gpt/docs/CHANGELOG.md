@@ -237,3 +237,17 @@ Repository history preserves the detailed development sequence for Cortex founda
 - Classroom Edition workspace.
 - Portable Windows runtime.
 - Existing application source code.
+
+
+## 2026-11-29 - Phase 5 Security Hardening
+
+### Security
+- Sanitized config/api_keys.yaml.
+- Updated triggers/config.py to use environment variables.
+- Updated both active Windows distributions.
+- Removed obsolete USB test distribution.
+
+### Validation
+- 1,027 automated regression tests passed.
+- Scanned 30,938 files with zero read errors.
+- Pillow font-data matches assessed as likely false positives.

@@ -1,6 +1,6 @@
 # config.py
 
-SLACK_WEBHOOK_URL = "https://hooks.slack.com/services/your/webhook/url"
+SLACK_WEBHOOK_URL = __import__("os").getenv("SLACK_WEBHOOK_URL", "")
 TRIGGER_ENDPOINT = "http://your-server-ip:5000/run_pipeline"
 
 WATCHED_FILES = {

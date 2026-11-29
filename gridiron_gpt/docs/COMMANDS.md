@@ -297,3 +297,20 @@ Validated result: 1,027 passed, 1 warning in 19.20 seconds.
 - The external profile-builder test remains excluded.
 - These commands apply to WSL development, not the portable
   Windows runtime.
+
+
+## Phase 5 Security Validation - November 29, 2026
+
+### Post-remediation regression tests
+
+    python -m pytest tests/ gridiron_streamlit_demo/test_phase4.py gridiron_streamlit_demo/test_dk_scoring.py --ignore=tests/test_profile_builder.py -q
+
+Result: 1,027 passed.
+
+### Safe repository change inspection
+
+    git status --short
+    git diff --stat
+
+Avoid displaying unredacted historical configuration diffs
+that may contain removed credentials.

@@ -227,3 +227,17 @@ This is the protected regression boundary for the current roster-aware Draft Ass
 - Warnings: one.
 - Dependency integrity: passed.
 - No application source code changes required.
+
+
+## Phase 5 Security Limitations - November 29, 2026
+
+- Historical Slack webhook references remain in Git history.
+- Original Slack account is no longer available.
+- Webhook revocation has not been verified.
+- Credential scans are heuristic, not comprehensive.
+- Encoded or compressed credentials may evade detection.
+- Pillow AWS-like matches are consistent with embedded font data.
+- Official Pillow distribution integrity was not independently verified.
+- Historical dataset redistribution permissions remain unverified.
+- Downstream Slack behavior with an empty webhook remains unverified.
+- Physical USB and classroom compatibility remain unverified.

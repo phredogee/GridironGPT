@@ -311,3 +311,12 @@ runtime uses NumPy 2.5.5.
 
 The revised dependency configuration has not yet been validated
 through a separate clean installation.
+
+
+## Phase 5 Credential Management - November 29, 2026
+
+- Removed hardcoded Slack webhook from YAML configuration.
+- Slack trigger configuration now uses SLACK_WEBHOOK_URL.
+- Unconfigured webhook defaults to an empty string.
+- Slack integration is not required for the offline demonstration.
+- Portable Python runtime remains unchanged.
