@@ -314,3 +314,38 @@ Result: 1,027 passed.
 
 Avoid displaying unredacted historical configuration diffs
 that may contain removed credentials.
+
+
+## Phase 5 Final Demonstration Procedure - December 1, 2026
+
+### Windows portable application launch
+
+    Set-Location C:\GridironGPT_USB_Test_v2
+    .\START_GRIDIRONGPT.bat
+
+Browser address: http://127.0.0.1:8505
+
+### Synthetic lineup demonstration
+
+1. Navigate to Lineup Lab.
+2. Select Built-in synthetic slate.
+3. Select Demo simulation.
+4. Lock Synthetic QB 01.
+5. Exclude Synthetic WR 12.
+6. Generate optimized lineup.
+7. Verify roster and salary constraints.
+8. Approve and export lineup CSV.
+
+### Historical model demonstration
+
+1. Navigate to Player Projections.
+2. Select season 2025 and week 1.
+3. Include QB, RB, WR and TE.
+4. Run the historical agent pipeline.
+5. Verify 355 predictions.
+6. Export historical projections CSV.
+
+### Offline demonstration
+
+Disconnect internet access and repeat both workflows.
+Both workflows passed offline validation on the development PC.

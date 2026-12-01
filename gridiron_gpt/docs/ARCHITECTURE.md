@@ -320,3 +320,13 @@ through a separate clean installation.
 - Unconfigured webhook defaults to an empty string.
 - Slack integration is not required for the offline demonstration.
 - Portable Python runtime remains unchanged.
+
+
+## Phase 5 Offline Architecture Validation - December 1, 2026
+
+- Portable Windows runtime operates without internet access.
+- Synthetic slate generation and optimization execute locally.
+- Historical dataset and trained model load from local storage.
+- CSV exports do not require external services.
+- Human approval remains required for lineup export.
+- Historical projections and synthetic optimization remain separate workflows.

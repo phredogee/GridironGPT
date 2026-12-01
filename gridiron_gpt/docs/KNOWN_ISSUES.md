@@ -241,3 +241,16 @@ This is the protected regression boundary for the current roster-aware Draft Ass
 - Historical dataset redistribution permissions remain unverified.
 - Downstream Slack behavior with an empty webhook remains unverified.
 - Physical USB and classroom compatibility remain unverified.
+
+
+## Phase 5 Final Validation Limitations - December 1, 2026
+
+- Physical USB execution remains unverified.
+- Classroom computer compatibility remains unverified.
+- Independent peer testing remains unverified.
+- Synthetic lineup players are fictional by design.
+- Historical predictions are not live NFL forecasts.
+- Real-player model integration with the optimizer remains future work.
+- FanDuel optimization is not implemented.
+- Historical credential exposure and revocation limitations remain open.
+- Automated test results do not establish complete code coverage.
