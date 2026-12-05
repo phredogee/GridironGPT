@@ -254,3 +254,35 @@ This is the protected regression boundary for the current roster-aware Draft Ass
 - FanDuel optimization is not implemented.
 - Historical credential exposure and revocation limitations remain open.
 - Automated test results do not establish complete code coverage.
+
+
+## Phase 5 Final Delivery Limitations - December 4, 2026
+
+This section updates the physical USB status documented earlier.
+
+### Resolved
+
+- Physical USB application startup failure.
+- PyArrow initialization failure caused by a mismatched DLL.
+- Application startup confirmed after DLL replacement.
+
+### Outstanding
+
+- Root cause of USB file mismatch remains unconfirmed.
+- Complete USB file-integrity verification remains outstanding.
+- Full historical and lineup workflows on physical USB have
+  not been independently reconfirmed.
+- Classroom computer compatibility remains unverified.
+- Independent peer testing remains unconfirmed.
+- Historical credential revocation remains unverified.
+- Historical dataset redistribution permissions remain unverified.
+- Fresh source-only installation remains unverified.
+- One externally dependent regression test file remains excluded.
+- Automated test results do not establish complete code coverage.
+- Live DFS projections and FanDuel optimization remain future work.
+- Final submission archive verification remains pending.
+
+### Academic Delivery
+
+The current application is a functional research prototype,
+not a production-ready commercial DFS platform.

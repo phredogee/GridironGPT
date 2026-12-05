@@ -330,3 +330,23 @@ through a separate clean installation.
 - CSV exports do not require external services.
 - Human approval remains required for lineup export.
 - Historical projections and synthetic optimization remain separate workflows.
+
+
+## Phase 5 Physical USB Deployment - December 4, 2026
+
+The portable Windows distribution was copied to a physical
+exFAT USB drive for deployment testing.
+
+- Relative-path launcher supports changing drive letters.
+- Bundled Python runtime requires no separate Python installation.
+- Application server binds to localhost on port 8505.
+- Historical dataset and trained model remain locally available.
+- SHA-256 comparisons identified a mismatched arrow_compute.dll.
+- Replacement of the affected DLL restored PyArrow functionality.
+- Application startup from physical USB was successful.
+
+The cause of the DLL mismatch was not conclusively established.
+Complete USB integrity and cross-computer compatibility testing
+remain outstanding.
+
+No application architecture changes were required.

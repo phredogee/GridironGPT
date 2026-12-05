@@ -349,3 +349,42 @@ Browser address: http://127.0.0.1:8505
 
 Disconnect internet access and repeat both workflows.
 Both workflows passed offline validation on the development PC.
+
+
+## Phase 5 Final Portable Deployment - December 4, 2026
+
+### Windows PowerShell - Start Application
+
+    Set-Location C:\GridironGPT_Phase05
+    .\START_GRIDIRONGPT.bat
+
+Browser address: http://127.0.0.1:8505
+
+### Windows PowerShell - Start USB Application
+
+Replace F: with the actual USB drive letter.
+
+    Set-Location F:\GridironGPT_Phase05
+    .\START_GRIDIRONGPT.bat
+
+### Windows PowerShell - Verify Portable PyArrow
+
+    Set-Location C:\GridironGPT_Phase05
+    .\runtime\python.exe -c "import pyarrow; print(pyarrow.__version__)"
+
+### Windows PowerShell - Compare Native DLL Integrity
+
+    Get-FileHash "C:\GridironGPT_Phase05\runtime\Lib\site-packages\pyarrow\arrow_compute.dll"
+    Get-FileHash "F:\GridironGPT_Phase05\runtime\Lib\site-packages\pyarrow\arrow_compute.dll"
+
+Matching SHA-256 hashes indicate matching file contents.
+
+### Windows PowerShell - Verify Root README
+
+    Get-Item "C:\GridironGPT_Phase05\README.md"
+    Get-Content "C:\GridironGPT_Phase05\README.md" -Tail 25
+
+### Stop Application
+
+Press Ctrl+C in the application terminal.
+Confirm termination if prompted.
